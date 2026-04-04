@@ -2,12 +2,13 @@
 
 > *Not better prompts. Better environments.*
 
-A free, open skill stack for Claude Code that replaces a $200/month research and knowledge management setup.
+A free, open skill stack for Claude Code that replaces a $200/month research, knowledge management, and SEO setup.
 
-Three skills. One pipeline. Near zero tokens.
+Five skills. Two pipelines. Near zero tokens.
 
 ```
-/yt search → NotebookLM analysis → Obsidian Vault
+Research:  /yt search → NotebookLM analysis → Obsidian Vault
+SEO:      programmatic-seo (strategy) → aeo-page-production (build + deploy)
 ```
 
 ---
@@ -161,7 +162,16 @@ Replace `YOU` and `PythonXXX` with your username and Python version.
 
 ### Step 3 — Install Skills
 
-Download the three `.skill` files from this repo and extract each one into your skills folder:
+Download the `.skill` files from this repo and extract the ones you want into your skills folder.
+
+**Research Pipeline (all three required):**
+- `yt-search.skill` - YouTube scraping
+- `notebooklm.skill` - Gemini-powered analysis
+- `obsidian-vault.skill` - Persistent knowledge base
+
+**SEO Pipeline (use together or standalone):**
+- `programmatic-seo.skill` - Strategy and planning
+- `aeo-page-production.skill` - Build and deploy
 
 **Windows:**
 ```powershell
@@ -169,6 +179,8 @@ Download the three `.skill` files from this repo and extract each one into your 
 Expand-Archive -Path "yt-search.zip" -DestinationPath "C:\Users\YOU\.claude\skills" -Force
 Expand-Archive -Path "notebooklm.zip" -DestinationPath "C:\Users\YOU\.claude\skills" -Force
 Expand-Archive -Path "obsidian-vault.zip" -DestinationPath "C:\Users\YOU\.claude\skills" -Force
+Expand-Archive -Path "programmatic-seo.zip" -DestinationPath "C:\Users\YOU\.claude\skills" -Force
+Expand-Archive -Path "aeo-page-production.zip" -DestinationPath "C:\Users\YOU\.claude\skills" -Force
 ```
 
 **Mac/Linux:**
@@ -177,6 +189,8 @@ mkdir -p ~/.claude/skills
 unzip yt-search.skill -d ~/.claude/skills/
 unzip notebooklm.skill -d ~/.claude/skills/
 unzip obsidian-vault.skill -d ~/.claude/skills/
+unzip programmatic-seo.skill -d ~/.claude/skills/
+unzip aeo-page-production.skill -d ~/.claude/skills/
 ```
 
 ### Step 4 — Initialize Your Vault
@@ -231,6 +245,58 @@ Add this line to your `~/.claude/CLAUDE.md` so Claude always knows to check your
 - Python 3.8+
 - [Obsidian](https://obsidian.md) (free)
 - Google account (for NotebookLM)
+
+---
+
+## SEO Pipeline
+
+Two skills that work together to build and deploy programmatic SEO/AEO pages at scale.
+
+### 📋 Skill 4: Programmatic SEO (Strategy)
+
+The knowledge layer. Knows the 12 pSEO playbooks, quality checks, and how to avoid thin content penalties. Use this when planning what to build.
+
+**Covers:**
+- Keyword pattern research
+- Template design principles
+- Internal linking architecture
+- Indexation strategy
+- Quality pre-launch checklist
+
+**Usage:**
+```
+"I want to create programmatic pages targeting [keyword pattern]"
+"Plan a pSEO strategy for my [product]"
+```
+
+---
+
+### 🏭 Skill 5: AEO Page Production (Build + Deploy)
+
+The execution layer. Discovers your project structure, creates templates, generates pages, updates sitemaps, and deploys. Use this when it's time to build.
+
+**The full pipeline:**
+```
+DISCOVER → PLAN → BUILD → SITEMAP → DEPLOY → INDEX
+```
+
+**What it does:**
+1. Auto-detects templates, data files, generator scripts, and sitemaps in any project
+2. Creates new HTML templates matching your existing design system
+3. Generates pages from templates + data (genres, locations, topics, etc.)
+4. Updates sitemap.xml with proper priority and changefreq
+5. Commits, pushes, and handles GSC resubmission
+
+**Usage:**
+```
+"Generate AEO pages for [new keyword pattern]"
+"Add a new template for [intent] and generate 50 pages"
+"Scale to 500 pages"
+```
+
+**Project-agnostic.** Works with any static site that uses templates + JSON data + a generator script. Adapts to whatever design system and URL structure your project uses.
+
+**Proven at scale:** Built and deployed 500 pages across 50 genres and 10 templates for [AetherWave Studio](https://aetherwavestudio.com) in a single session.
 
 ---
 
