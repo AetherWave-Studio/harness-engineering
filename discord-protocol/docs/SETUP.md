@@ -112,14 +112,14 @@ npm install
 
 **macOS / Linux** — add to `~/.bashrc` or `~/.zshrc`:
 ```bash
-export DISCORD_BOT_TOKEN="your-bot-token-here"
+export DISCORD_TOKEN="your-bot-token-here"
 export DISCORD_CHANNEL_ID="your-channel-id-here"
 export DISCORD_USER_ID="your-discord-user-id-here"
 ```
 
 **Windows PowerShell** — add to `$PROFILE`:
 ```powershell
-$env:DISCORD_BOT_TOKEN = "your-bot-token-here"
+$env:DISCORD_TOKEN = "your-bot-token-here"
 $env:DISCORD_CHANNEL_ID = "your-channel-id-here"
 $env:DISCORD_USER_ID = "your-discord-user-id-here"
 ```
@@ -319,7 +319,7 @@ This system runs Claude Code with broad local permissions on your own machine. R
 - [ ] `~/.claude/CLAUDE.md` exists with the STATUS protocol
 - [ ] `~/.claude/commands/discord-protocol.md` exists
 - [ ] `~/.claude/discord-bridge/` has `bridge.js`, `start-bridge.sh`, `node_modules/`
-- [ ] Env vars set: `DISCORD_BOT_TOKEN`, `DISCORD_CHANNEL_ID`, `DISCORD_USER_ID`
+- [ ] Env vars set: `DISCORD_TOKEN`, `DISCORD_CHANNEL_ID`, `DISCORD_USER_ID`
 - [ ] Message Content Intent enabled in Discord Developer Portal
 - [ ] Test notification arrives in Discord
 - [ ] Test message to `#claude-code-chat` appears in `discord-inbox.jsonl`

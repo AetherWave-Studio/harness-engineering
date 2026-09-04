@@ -265,7 +265,7 @@ Without this, the bridge receives events but `message.content` is empty and noth
 
 **Check 4: Verify env vars are set**
 ```powershell
-echo $env:DISCORD_BOT_TOKEN
+echo $env:DISCORD_TOKEN
 echo $env:DISCORD_CHANNEL_ID
 echo $env:DISCORD_USER_ID
 ```

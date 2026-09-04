@@ -10,7 +10,7 @@
  * Setup:
  *   1. npm install discord.js (in this directory)
  *   2. Set environment variables (or create .env):
- *      - DISCORD_BOT_TOKEN: Your Discord bot token
+ *      - DISCORD_TOKEN: Your Discord bot token (DISCORD_BOT_TOKEN still read as a deprecated fallback)
  *      - DISCORD_CHANNEL_ID: Channel to listen on (#claude-code-chat)
  *      - DISCORD_USER_ID: Your Discord user ID (messages from others are ignored)
  *   3. Run: node bridge.js
@@ -24,7 +24,7 @@ const path = require('path');
 const HOME = process.env.HOME || process.env.USERPROFILE;
 
 const CONFIG = {
-  token: process.env.DISCORD_BOT_TOKEN,
+  token: process.env.DISCORD_TOKEN || process.env.DISCORD_BOT_TOKEN, // DISCORD_BOT_TOKEN deprecated 2026-09-03
   channelId: process.env.DISCORD_CHANNEL_ID,
   allowedUserId: process.env.DISCORD_USER_ID,
   inboxPath: path.join(HOME, '.claude', 'discord-inbox.jsonl'),
@@ -35,7 +35,7 @@ const CONFIG = {
 // Validate required config
 if (!CONFIG.token || !CONFIG.channelId || !CONFIG.allowedUserId) {
   console.error('[bridge] Missing required environment variables:');
-  if (!CONFIG.token) console.error('  - DISCORD_BOT_TOKEN');
+  if (!CONFIG.token) console.error('  - DISCORD_TOKEN');
   if (!CONFIG.channelId) console.error('  - DISCORD_CHANNEL_ID');
   if (!CONFIG.allowedUserId) console.error('  - DISCORD_USER_ID');
   console.error('[bridge] Set these in your environment or .env file');
